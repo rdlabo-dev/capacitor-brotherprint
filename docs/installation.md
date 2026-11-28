@@ -10,7 +10,7 @@ The published plugin package declares an SPM dependency on a **local** Brother k
 
 `ios/LocalPackages/BRLMPrinterKit`
 
-That path is relative from `node_modules/@rdlabo/capacitor-brotherprint` (`../../../ios/LocalPackages/BRLMPrinterKit`). Place the Brother iOS SDK under your Capacitor app’s `ios` tree as shown below, then run `npx cap sync`. This plugin requires **iOS 15** and **Swift Package Manager** only (no CocoaPods / Podfile steps).
+That path is relative from `node_modules/@rdlabo/capacitor-brotherprint` (`../../../ios/LocalPackages/BRLMPrinterKit`). Place the Brother iOS SDK under your Capacitor app’s `ios` tree as shown below, then run `npx cap sync`. This plugin requires **iOS 16** and **Swift Package Manager** only (no CocoaPods / Podfile steps).
 
 This plugin does not redistribute the Brother SDK. Download it from Brother’s official pages for your platform.
 
@@ -48,7 +48,7 @@ project(':BrotherPrintLibrary').projectDir = new File('./BrotherPrintLibrary/')
 
 Download the iOS SDK from Brother: https://support.brother.com/g/s/es/dev/en/mobilesdk/ios/index.html
 
-2. Create `ios/LocalPackages/BRLMPrinterKit/Package.swift` for that local binary package (minimum iOS 15 to match the plugin):
+2. Create `ios/LocalPackages/BRLMPrinterKit/Package.swift` for that local binary package (minimum iOS 16 to match the plugin):
 
 ```swift
 // swift-tools-version: 5.9
@@ -57,7 +57,7 @@ import PackageDescription
 let package = Package(
     name: "BRLMPrinterKit",
     platforms: [
-        .iOS(.v15)
+        .iOS(.v16)
     ],
     products: [
         .library(name: "BRLMPrinterKit", targets: ["BRLMPrinterKit"])

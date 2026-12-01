@@ -8,7 +8,7 @@
   "types": "dist/esm/index.d.ts",
   "unpkg": "dist/plugin.js",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "verify": "npm run verify:ios && npm run verify:android && npm run verify:web",
@@ -17,7 +17,7 @@
     "verify:web": "npm run build",
     "lint": "npm run eslint && npm run prettier -- --check && npm run swiftlint -- lint",
     "fmt": "npm run eslint -- --fix && npm run prettier -- --write && npm run swiftlint -- --fix --format",
-    "eslint": "eslint . --ext ts",
+    "eslint": "eslint .",
     "prettier": "prettier \"**/*.{css,html,ts,js,java}\" --plugin=prettier-plugin-java",
     "swiftlint": "node-swiftlint",
     "docgen": "docgen --api BrotherPrintPlugin --output-readme README.md --output-json dist/docs.json",
@@ -30,19 +30,20 @@
     "replace:development": "ts-node -P scripts/tsconfig.json scripts/release -- development",
     "prepare": "husky",
     "test:types": "tsc -p tsconfig.test.json",
-    "test": "npm run build && npm run test:types && node --test tests/printer.test.cjs"
+    "test": "npm run build && npm run test:types && node --test tests/printer.test.cjs",
+    "replace:demo": "ts-node -P scripts/tsconfig.json scripts/release -- --demo production"
   },
   "author": "Masahiko Sakakibara<sakakibara@rdlabo.jp>",
   "license": "MIT",
   "devDependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^8.0.0",
-    "@ionic/eslint-config": "^0.4.0",
+    "@capacitor/ios": "^9.0.0",
+    "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
-    "eslint": "^8.57.1",
+    "eslint": "^10.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.1",
     "np": "^10.0.5",
@@ -55,7 +56,7 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=8.0.0"
+    "@capacitor/core": ">=9.0.0"
   },
   "lint-staged": {
     "*.ts": [
@@ -70,6 +71,7 @@
   "files": [
     "android/src/main/",
     "android/build.gradle",
+    "android/proguard-rules.pro",
     "dist/",
     "docs/",
     "ios/Sources",
@@ -92,9 +94,6 @@
   },
   "prettier": "@ionic/prettier-config",
   "swiftlint": "@ionic/swiftlint-config",
-  "eslintConfig": {
-    "extends": "@ionic/eslint-config/recommended"
-  },
   "repository": {
     "type": "git",
     "url": "git@github.com:rdlabo-dev/capacitor-brotherprint.git"

@@ -1,8 +1,10 @@
 import { readFileSync, writeFileSync } from 'fs';
+import { join } from 'path';
 
 const environment = ['development', 'production'];
-const modulePath = './ios/Sources/BrotherPrintPlugin/module.modulemap' as const;
-const packagePath = './Package.swift' as const;
+const pluginDirectory = process.argv.includes('--demo') ? 'demo/node_modules/@rdlabo/capacitor-brotherprint' : '.';
+const modulePath = join(pluginDirectory, 'ios/Sources/BrotherPrintPlugin/module.modulemap');
+const packagePath = join(pluginDirectory, 'Package.swift');
 
 type Env = (typeof environment)[number];
 

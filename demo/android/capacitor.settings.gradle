@@ -2,6 +2,7 @@
 include ':capacitor-android'
 project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')
 
+
 include ':capacitor-app'
 project(':capacitor-app').projectDir = new File('../node_modules/@capacitor/app/android')
 
@@ -15,4 +16,4 @@ include ':capacitor-status-bar'
 project(':capacitor-status-bar').projectDir = new File('../node_modules/@capacitor/status-bar/android')
 
 include ':rdlabo-capacitor-brotherprint'
-project(':rdlabo-capacitor-brotherprint').projectDir = new File('../../android')
+project(':rdlabo-capacitor-brotherprint').projectDir = new File('../node_modules/@rdlabo/capacitor-brotherprint/android')
